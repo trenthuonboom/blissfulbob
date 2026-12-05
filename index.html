@@ -171,8 +171,8 @@ td .tag{display:inline-block;font-size:13px;font-weight:700;color:var(--pink);ma
 form{display:grid;gap:14px}
 label{font-weight:700;font-size:15px}
 input[type=email],input[type=text]{width:100%;font:16px Archivo,sans-serif;padding:13px 14px;border:2px solid var(--bg);background:transparent;color:var(--bg);margin-top:6px}
-.consent{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px}
-.consent input{width:22px;height:22px;margin-top:2px;flex:none;accent-color:var(--pink)}
+.consent{display:grid;grid-template-columns:22px 1fr;gap:12px;align-items:start;font-weight:400;font-size:14px;line-height:1.5}
+.consent input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--pink)}
 form button{min-height:50px;border:0;background:var(--pink);color:#fff;font:700 17px Archivo,sans-serif;cursor:pointer}
 #msg{min-height:1.5em;font-size:15px}
 @media(max-width:760px){.nl{grid-template-columns:1fr}}
@@ -185,7 +185,7 @@ form button{min-height:50px;border:0;background:var(--pink);color:#fff;font:700 
   <form id="nlform" method="POST" action="https://df14641a.sibforms.com/serve/MUIFABdUVgsEb0XkdA_6AG2joydJNCcft4wtn_tcMcolEIeowpFWXsPtJA7fKWbWZE9YEztY14k9WHxhkNtU9Y9_5jAwazNZN6JBsp1thTYtx3v8wR5Q0O2cDjG1z9aY_ooMALD45PNymO46xxrTo8J1Jt54V0UiiEPHCF6WVa2wdSnPxE2mjse2t1lHvRWz8Y9aj5EraKAgN3T1vQ==" novalidate>
     <label>Vorname (optional)<input type="text" id="fn" name="FIRSTNAME" maxlength="200" autocomplete="given-name"></label>
     <label>E-Mail<input type="email" id="em" name="EMAIL" required autocomplete="email"></label>
-    <label class="consent"><input type="checkbox" id="ok" name="OPT_IN" value="1"> Ich möchte den Newsletter von The Blissful Bob erhalten (etwa einmal im Monat). Die <a href="datenschutz.html">Datenschutzerklärung</a> habe ich gelesen. Nach der Anmeldung kommt eine Bestätigungsmail; abmelden geht jederzeit.</label>
+    <label class="consent"><input type="checkbox" id="ok" name="OPT_IN" value="1"><span>Ich möchte den Newsletter von The Blissful Bob erhalten (etwa einmal im Monat). Die <a href="datenschutz.html">Datenschutzerklärung</a> habe ich gelesen. Nach der Anmeldung kommt eine Bestätigungsmail; abmelden geht jederzeit.</span></label>
     <input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
     <input type="hidden" name="locale" value="de">
     <input type="hidden" name="html_type" value="simple">
