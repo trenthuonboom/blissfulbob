@@ -6,9 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>The Blissful Bob</title>
 <meta name="description" content="The Blissful Bob – Münchner Band, die Bob Dylans Songs neu interpretiert. Termine, Band, Newsletter und Booking.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fonts/fonts.css">
 <style>
 /* VOICE: a band's gig handbill – loud, warm, a bit scruffy, never corporate.
    IDEA: the page behaves like a photocopied gig poster pinned on a Schwabing pub wall.
@@ -187,7 +185,7 @@ form button{min-height:50px;border:0;background:var(--pink);color:#fff;font:700 
   <form id="nlform" novalidate>
     <label>Vorname (optional)<input type="text" id="fn" autocomplete="given-name"></label>
     <label>E-Mail<input type="email" id="em" required autocomplete="email"></label>
-    <label class="consent"><input type="checkbox" id="ok"> Ich möchte den Newsletter von The Blissful Bob erhalten. Die <a href="#datenschutz">Datenschutzerklärung</a> habe ich gelesen. Nach der Anmeldung kommt eine Bestätigungsmail.</label>
+    <label class="consent"><input type="checkbox" id="ok"> Ich möchte den Newsletter von The Blissful Bob erhalten. Die <a href="datenschutz.html">Datenschutzerklärung</a> habe ich gelesen. Nach der Anmeldung kommt eine Bestätigungsmail.</label>
     <button type="submit">Eintragen</button>
     <div id="msg" role="status"></div>
   </form>
@@ -222,7 +220,7 @@ footer nav{position:static;border:0;background:none;display:flex;gap:18px;flex-w
 </style>
 <footer><div class="wrap">
   <span>© The Blissful Bob, München</span>
-  <nav aria-label="Rechtliches"><a href="https://www.facebook.com/TheBlissfulBob">Facebook</a><a href="#impressum">Impressum</a><a id="datenschutz" href="#datenschutz">Datenschutz</a></nav>
+  <nav aria-label="Rechtliches"><a href="https://www.facebook.com/TheBlissfulBob">Facebook</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
 </div></footer>
 
 <script>
