@@ -124,17 +124,21 @@ td .tag{display:inline-block;font-size:13px;font-weight:700;color:var(--pink);ma
 #band{background:var(--panel)}
 .members{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2vw,28px);margin-top:32px}
 .members figure{margin:0}
-.members img{display:block;width:100%;aspect-ratio:1;object-fit:cover;filter:grayscale(1) contrast(1.08);border:2px solid var(--line);transition:filter .3s}
+.members img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;filter:grayscale(1) contrast(1.08);border:2px solid var(--line);transition:filter .3s}
 .members figure:hover img{filter:none}
 .members figcaption{margin-top:10px;font-size:15px;color:var(--mute)}
 .members figcaption b{display:block;color:var(--ink);font-size:18px}
-.guests{margin-top:28px;max-width:46em}
+.guests{margin-top:20px;max-width:46em}
+.gh{margin:44px 0 0;font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.guestgrid{margin-top:14px}
 @media(max-width:860px){.members{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <section id="band" class="band"><div class="wrap">
   <h2>Die Band</h2>
   <div class="members" id="members"></div>
-  <p class="guests">Regelmäßig dabei: die Sängerin <b><a href="https://de.wikipedia.org/wiki/Ines_Honsel">Ines Honsel</a></b> und Gäste wie <b><a href="https://de.wikipedia.org/wiki/Philip_Bradatsch">Philip Bradatsch</a></b>. Bei den Christmas Partys stehen außerdem Friends &amp; Family mit auf der Bühne.</p>
+  <h3 class="gh">Gäste</h3>
+  <div class="members guestgrid" id="guests"></div>
+  <p class="guests">Regelmäßig dabei: die Sängerin und Schauspielerin <b><a href="https://de.wikipedia.org/wiki/Ines_Honsel">Ines Honsel</a></b> und der Songwriter <b><a href="https://de.wikipedia.org/wiki/Philip_Bradatsch">Philip Bradatsch</a></b>. Bei den Christmas Partys stehen außerdem Friends &amp; Family mit auf der Bühne.</p>
 </div></section>
 
 <style>
@@ -250,6 +254,8 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 document.getElementById('past').innerHTML=past.map(([d,o,a,t])=>`<tr><td class="d">${esc(d)}</td><td>${esc(o)}</td><td>${esc(a)}${t?`<span class="tag">${esc(t)}</span>`:''}</td></tr>`).join('');
 const band=[['walter','Walter Greifenstein','Gitarre, Harp, Gesang'],['dominik','Dominik Petzold','Gitarre, Klavier, Gesang'],['trent','Trent Huon','Bass, Gesang'],['guenther','Günther Basmann','Schlagzeug, Gesang']];
 document.getElementById('members').innerHTML=band.map(([f,n,r])=>`<figure><img src="images/${f}.jpg" alt="${esc(n)}" width="600" height="600" loading="lazy"><figcaption><b>${esc(n)}</b>${esc(r)}</figcaption></figure>`).join('');
+const guests=[['ines','Ines Honsel','Gesang'],['philip','Philip Bradatsch','Gitarre, Gesang']];
+document.getElementById('guests').innerHTML=guests.map(([f,n,r])=>`<figure><img src="images/${f}.jpg" alt="${esc(n)}" width="600" height="600" loading="lazy"><figcaption><b>${esc(n)}</b>${esc(r)}</figcaption></figure>`).join('');
 const form=document.getElementById('nlform'),msg=document.getElementById('msg');
 form.addEventListener('submit',e=>{
   e.preventDefault();
