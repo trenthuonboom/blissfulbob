@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>The Blissful Bob</title>
+<meta name="description" content="The Blissful Bob – Münchner Band, die Bob Dylans Songs neu interpretiert. Termine, Band, Newsletter und Booking.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a band's gig handbill – loud, warm, a bit scruffy, never corporate.
+   IDEA: the page behaves like a photocopied gig poster pinned on a Schwabing pub wall.
+   PICTURE: the band's own scribble-face logo as the poster's centrepiece, then a live photo full bleed.
+   COLOUR and TYPE: black ink, white paper, the logo's hot magenta; Archivo Black headlines, Archivo text.
+   LAYOUT: poster hero (text + logo panel), full-bleed live band, then ruled gig list, band, press, signup, booking. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111012);--ink:light-dark(#141214,#f3f1ee);--mute:light-dark(#5d585c,#b4aeb2);--pink:light-dark(#e2007a,#ff4fa3);--line:light-dark(#141214,#3a363a);--panel:light-dark(#f4f2f0,#1c1a1d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Archivo Black",Archivo,sans-serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(32px,5vw,52px)}
+a{color:inherit}
+.band{padding:clamp(36px,6vw,88px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border:2px solid var(--ink);font-weight:700;text-decoration:none;background:var(--ink);color:var(--bg)}
+.btn.alt{background:transparent;color:var(--ink)}
+.btn:focus-visible,a:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.draft{background:var(--pink);color:#fff;text-align:center;font-size:13px;padding:6px 12px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);max-width:none}
+nav .name{font-family:"Archivo Black";font-size:19px;text-decoration:none;white-space:nowrap}
+nav .name b{color:var(--pink);font-weight:400}
+nav .links{display:flex;gap:4px 18px;margin-left:auto;flex-wrap:wrap;justify-content:flex-end}
+nav .links a{text-decoration:none;font-weight:500;font-size:15px;padding:8px 0}
+nav .links a:hover{color:var(--pink)}
+@media(max-width:760px){nav .links .opt{display:none}}
+</style>
+<div class="draft">Entwurf zur Abstimmung – noch nicht öffentlich</div>
+<nav aria-label="Hauptnavigation"><div class="wrap">
+  <a class="name" href="#top">The <b>Blissful</b> Bob</a>
+  <div class="links">
+    <a href="#termine">Termine</a>
+    <a class="opt" href="#band">Band</a>
+    <a class="opt" href="#presse">Presse</a>
+    <a href="#newsletter">Newsletter</a>
+    <a href="#booking">Booking</a>
+  </div>
+</div></nav>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(46px,8vw,104px);line-height:.95}
+.hero h1 span{color:var(--pink)}
+.hero .lead{font-size:clamp(18px,2vw,21px);max-width:34em;margin:22px 0 28px}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.facts{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:34px;padding-top:18px;border-top:2px solid var(--line);font-size:15px;color:var(--mute)}
+.facts strong{display:block;color:var(--ink);font-family:"Archivo Black";font-weight:400;font-size:24px;line-height:1.1}
+.poster{background:#fff;border:2px solid var(--line);padding:clamp(10px,2vw,20px);transform:rotate(1.2deg);box-shadow:10px 10px 0 var(--pink)}
+.poster img{display:block;width:100%;height:auto;max-height:76vh;object-fit:contain}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.poster{max-width:420px;margin:0 auto;transform:none}}
+</style>
+<header id="top" class="band"><div class="wrap hero">
+  <div>
+    <h1>Dylan,<br><span>reimagined.</span></h1>
+    <p class="lead">Dylan-Songs, nicht nachgespielt, sondern neu erzählt – mit Groove, treibendem Rhythmus, Rock-Energie und einer heftigen Portion Pop. Gespielt von einer Münchner Band aus (fast) lauter Dylan-Fans. Wer das Original kennt, erkennt die Songs sofort – und hört sie trotzdem zum ersten Mal.</p>
+    <div class="ctas">
+      <a class="btn" href="#newsletter">Termine per Newsletter</a>
+      <a class="btn alt" href="#booking">Für Veranstalter</a>
+    </div>
+  </div>
+  <div class="poster"><img src="images/logo.jpg" alt="Logo von The Blissful Bob: ein aus Handschrift gezeichnetes Gesicht mit pinkem Schriftzug" width="603" height="903"></div>
+</div></header>
+
+<style>
+.live{position:relative;background:#000;color:#fff}
+.live img{display:block;width:100%;height:clamp(260px,52vw,620px);object-fit:cover;object-position:50% 35%;opacity:.9}
+.live p{position:absolute;left:max(5vw,16px);bottom:clamp(16px,3vw,36px);margin:0;max-width:30em;font-family:"Archivo Black";font-size:clamp(20px,3vw,34px);line-height:1.15;text-shadow:0 2px 18px #000}
+</style>
+<section class="live" aria-label="Live-Foto">
+  <img src="images/live.jpg" alt="The Blissful Bob live auf der Bühne: Gitarren, Keyboard und Schlagzeug" width="640" height="360" loading="lazy">
+  <p>Mehr Groove, als Bob je erlaubt hätte.</p>
+</section>
+
+<style>
+.gigs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(24px,5vw,72px)}
+.next{border:2px solid var(--line);padding:24px;background:var(--panel);align-self:start}
+.next h3{font-size:24px;margin-bottom:10px}
+.next p{margin:0 0 18px}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:14px 12px 14px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;font-weight:700;color:var(--mute);border-bottom-width:2px}
+td.d{white-space:nowrap;font-weight:700}
+td .tag{display:inline-block;font-size:13px;font-weight:700;color:var(--pink);margin-left:6px}
+@media(max-width:760px){.gigs{grid-template-columns:1fr}}
+@media(max-width:600px){table{font-size:15px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0}}
+</style>
+<section id="termine" class="band"><div class="wrap">
+  <h2>Termine</h2>
+  <div class="gigs" style="margin-top:32px">
+    <div class="next">
+      <h3>2027 ist in Planung</h3>
+      <p>Die nächsten Konzerte stehen noch nicht fest. Wer sich für den Newsletter einträgt, erfährt sie zuerst – etwa einmal im Monat, kein Spam.</p>
+      <a class="btn" href="#newsletter">Zum Newsletter</a>
+    </div>
+    <div>
+      <h3 style="font-size:20px;margin-bottom:8px">Zuletzt gespielt</h3>
+      <table class="stack">
+        <thead><tr><th>Datum</th><th>Ort</th><th>Anlass</th></tr></thead>
+        <tbody id="past"></tbody>
+      </table>
+    </div>
+  </div>
+</div></section>
+
+<style>
+#band{background:var(--panel)}
+.members{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2vw,28px);margin-top:32px}
+.members figure{margin:0}
+.members img{display:block;width:100%;aspect-ratio:1;object-fit:cover;filter:grayscale(1) contrast(1.08);border:2px solid var(--line);transition:filter .3s}
+.members figure:hover img{filter:none}
+.members figcaption{margin-top:10px;font-size:15px;color:var(--mute)}
+.members figcaption b{display:block;color:var(--ink);font-size:18px}
+.guests{margin-top:28px;max-width:46em}
+@media(max-width:860px){.members{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section id="band" class="band"><div class="wrap">
+  <h2>Die Band</h2>
+  <div class="members" id="members"></div>
+  <p class="guests">Regelmäßig dabei: die Sängerin <b><a href="https://de.wikipedia.org/wiki/Ines_Honsel">Ines Honsel</a></b> und Gäste wie <b><a href="https://de.wikipedia.org/wiki/Philip_Bradatsch">Philip Bradatsch</a></b>. Bei den Christmas Partys stehen außerdem Friends &amp; Family mit auf der Bühne.</p>
+</div></section>
+
+<style>
+.press{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,56px);margin-top:32px}
+.press blockquote{margin:0;padding-left:20px;border-left:6px solid var(--pink)}
+.press blockquote p{font-family:"Archivo Black";font-size:clamp(22px,2.6vw,30px);line-height:1.2;margin:0 0 12px}
+.press cite{font-style:normal;color:var(--mute);font-size:15px}
+.press ul{margin:0;padding-left:20px}
+.press li{margin-bottom:10px}
+@media(max-width:760px){.press{grid-template-columns:1fr}}
+</style>
+<section id="presse" class="band"><div class="wrap">
+  <h2>Presse</h2>
+  <div class="press">
+    <blockquote>
+      <p>„So wie die Band ‚The Blissful Bob‘ die Songs präsentiert, hat es sie noch nicht gegeben.“</p>
+      <cite><a href="https://www.abendzeitung-muenchen.de/muenchen/stadtviertel/the-blissful-bob-auf-dylans-pfaden-art-529432">Abendzeitung München, „Auf Dylans Pfaden“</a></cite>
+    </blockquote>
+    <div>
+      <h3 style="font-size:20px;margin-bottom:12px">Bühnen</h3>
+      <ul>
+        <li>Heppel &amp; Ettlich, Schwabing – Konzerte und die jährliche Christmas Party</li>
+        <li>Tollwood Winterfestival, Hexenkessel (2017)</li>
+        <li>Angekündigt u. a. bei in-München, MUCBOOK und Rausgegangen</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<style>
+#newsletter{background:var(--ink);color:var(--bg)}
+.nl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
+.nl p{margin:16px 0 0;max-width:32em}
+form{display:grid;gap:14px}
+label{font-weight:700;font-size:15px}
+input[type=email],input[type=text]{width:100%;font:16px Archivo,sans-serif;padding:13px 14px;border:2px solid var(--bg);background:transparent;color:var(--bg);margin-top:6px}
+.consent{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px}
+.consent input{width:22px;height:22px;margin-top:2px;flex:none;accent-color:var(--pink)}
+form button{min-height:50px;border:0;background:var(--pink);color:#fff;font:700 17px Archivo,sans-serif;cursor:pointer}
+#msg{min-height:1.5em;font-size:15px}
+@media(max-width:760px){.nl{grid-template-columns:1fr}}
+</style>
+<section id="newsletter" class="band"><div class="wrap nl">
+  <div>
+    <h2>Als Erste wissen, wann wir spielen.</h2>
+    <p>Etwa eine Mail im Monat: neue Termine, Videos, ab und zu ein Song. Abmelden geht jederzeit mit einem Klick.</p>
+  </div>
+  <form id="nlform" novalidate>
+    <label>Vorname (optional)<input type="text" id="fn" autocomplete="given-name"></label>
+    <label>E-Mail<input type="email" id="em" required autocomplete="email"></label>
+    <label class="consent"><input type="checkbox" id="ok"> Ich möchte den Newsletter von The Blissful Bob erhalten. Die <a href="#datenschutz">Datenschutzerklärung</a> habe ich gelesen. Nach der Anmeldung kommt eine Bestätigungsmail.</label>
+    <button type="submit">Eintragen</button>
+    <div id="msg" role="status"></div>
+  </form>
+</div></section>
+
+<style>
+.book{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(24px,5vw,72px);align-items:start}
+.book ul{padding-left:20px;margin:16px 0 0}
+.card{border:2px solid var(--line);padding:24px;box-shadow:8px 8px 0 var(--pink)}
+.card .mail{font-family:"Archivo Black";font-size:clamp(18px,2.2vw,24px);overflow-wrap:anywhere;display:block;margin:8px 0 4px}
+@media(max-width:760px){.book{grid-template-columns:1fr}}
+</style>
+<section id="booking" class="band"><div class="wrap book">
+  <div>
+    <h2>Für Veranstalter</h2>
+    <p style="max-width:36em;margin-top:16px">Wir freuen uns über Anfragen von Clubs, Bühnen und Festivals in München und Umgebung – als Quartett oder größer, mit Gästen.</p>
+    <ul>
+      <li>Abendfüllendes Programm mit bekannten und weniger bekannten Dylan-Songs</li>
+      <li>Pressekit mit Fotos und Text auf Anfrage</li>
+    </ul>
+  </div>
+  <div class="card">
+    <b>Booking &amp; Kontakt</b>
+    <a class="mail" href="mailto:hello@blissfulbob.de">hello@blissfulbob.de</a>
+  </div>
+</div></section>
+
+<style>
+footer{border-top:2px solid var(--line);padding:28px max(5vw,16px);font-size:15px;color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
+footer nav{position:static;border:0;background:none;display:flex;gap:18px;flex-wrap:wrap}
+</style>
+<footer><div class="wrap">
+  <span>© The Blissful Bob, München</span>
+  <nav aria-label="Rechtliches"><a href="#facebook">Facebook</a><a href="#impressum">Impressum</a><a id="datenschutz" href="#datenschutz">Datenschutz</a></nav>
+</div></footer>
+
+<script>
+{
+const past=[
+ ['02.12.2026','Heppel & Ettlich, Schwabing','14. Christmas Party','ausverkauft'],
+ ['03.10.2026','Heppel & Ettlich, Schwabing','Konzert als Quartett',''],
+ ['23.12.2022','Heppel & Ettlich, Schwabing','Christmas Party','ausverkauft'],
+ ['08.12.2017','Tollwood Winterfestival, Hexenkessel','Tribute to Bob Dylan',''],
+ ['02.04.2017','Heppel & Ettlich, Schwabing','Bob Dylan Songs live','']
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('past').innerHTML=past.map(([d,o,a,t])=>`<tr><td class="d">${esc(d)}</td><td>${esc(o)}</td><td>${esc(a)}${t?`<span class="tag">${esc(t)}</span>`:''}</td></tr>`).join('');
+const band=[['walter','Walter Greifenstein','Gitarre, Harp, Gesang'],['dominik','Dominik Petzold','Gitarre, Klavier, Gesang'],['trent','Trent Huon','Bass, Gesang'],['guenther','Günther Basmann','Schlagzeug, Gesang']];
+document.getElementById('members').innerHTML=band.map(([f,n,r])=>`<figure><img src="images/${f}.jpg" alt="${esc(n)}" width="600" height="600" loading="lazy"><figcaption><b>${esc(n)}</b>${esc(r)}</figcaption></figure>`).join('');
+const form=document.getElementById('nlform'),msg=document.getElementById('msg');
+form.addEventListener('submit',e=>{
+  e.preventDefault();
+  const em=document.getElementById('em').value.trim();
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){msg.textContent='Bitte eine gültige E-Mail-Adresse eingeben.';return}
+  if(!document.getElementById('ok').checked){msg.textContent='Bitte die Einwilligung bestätigen.';return}
+  msg.textContent='Entwurf: Hier wird später das Brevo-Formular angebunden. Es wurde nichts gesendet.';
+});
+}
+</script>
+</body>
+</html>
