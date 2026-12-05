@@ -239,9 +239,11 @@ const past=[
  ['03.10.2026','Heppel & Ettlich, Schwabing','Konzert als Quartett',''],
  ['12.07.2025','Musikfilmtage Oberaudorf, Kurpark','Open-Air vor „A Complete Unknown“',''],
  ['22.03.2025','Freies Musikzentrum München','Hommage an Bob Dylan',''],
+ ['16.03.2025','City Kino, München','Akustik-Set vor „A Complete Unknown“',''],
  ['23.12.2022','Heppel & Ettlich, Schwabing','Christmas Party','ausverkauft'],
  ['08.12.2017','Tollwood Winterfestival, Hexenkessel','Tribute to Bob Dylan',''],
- ['02.04.2017','Heppel & Ettlich, Schwabing','Bob Dylan Songs live','']
+ ['02.04.2017','Heppel & Ettlich, Schwabing','Bob Dylan Songs live',''],
+ ['25.10.2016','Hofer Filmtage, Hof','Eröffnungsfeier der 50. Hofer Filmtage','']
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 document.getElementById('past').innerHTML=past.map(([d,o,a,t])=>`<tr><td class="d">${esc(d)}</td><td>${esc(o)}</td><td>${esc(a)}${t?`<span class="tag">${esc(t)}</span>`:''}</td></tr>`).join('');
