@@ -214,6 +214,7 @@ td .tag{display:inline-block;font-size:13px;font-weight:700;color:var(--pink);ma
 </div></section>
 
 <style>
+.ts:empty{display:none}.ts{margin:4px 0}
 #newsletter{background:var(--ink);color:var(--bg)}
 .nl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
 .nl p{margin:16px 0 0;max-width:32em}
@@ -237,7 +238,7 @@ form button{min-height:50px;border:0;background:var(--pink);color:#fff;font:700 
     <label class="consent"><input type="checkbox" id="ok" name="OPT_IN" value="1"><span>Ich möchte den Newsletter von The Blissful Bob erhalten (etwa einmal im Monat). Die <a href="datenschutz.html">Datenschutzerklärung</a> habe ich gelesen. Nach der Anmeldung kommt eine Bestätigungsmail; abmelden geht jederzeit.</span></label>
     <input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
     <input type="hidden" name="locale" value="de">
-    <input type="hidden" name="html_type" value="simple">
+    <div id="ts" class="ts"></div>
     <button type="submit" id="nlbtn">Eintragen</button>
     <div id="msg" role="status"></div>
   </form>
@@ -306,16 +307,32 @@ document.querySelectorAll('.vid:not(.ext)').forEach(v=>{const ph=v.querySelector
   v.replaceChildren(f);
 };ph.addEventListener('click',go);ph.addEventListener('keydown',go)});
 const form=document.getElementById('nlform'),msg=document.getElementById('msg');
+/* Cloudflare Turnstile: loaded only once someone interacts with the form */
+let tsToken=null,tsLoaded=false,tsId=null;
+function loadTS(){
+  if(tsLoaded)return;tsLoaded=true;
+  window.tsReady=()=>{tsId=turnstile.render('#ts',{sitekey:'0x4AAAAAAGpgboMvAA2tc9IO',language:'de',appearance:'interaction-only',
+    callback:t=>{tsToken=t},'expired-callback':()=>{tsToken=null},'error-callback':()=>{tsToken=null}})};
+  const sc=document.createElement('script');sc.src='https://challenges.cloudflare.com/turnstile/v0/api.js?onload=tsReady&render=explicit';sc.async=true;document.head.appendChild(sc);
+}
+form.addEventListener('focusin',loadTS);
+const waitToken=ms=>new Promise(res=>{const t0=Date.now();(function chk(){if(tsToken||Date.now()-t0>ms)res(tsToken);else setTimeout(chk,200)})()});
 form.addEventListener('submit',e=>{
   e.preventDefault();
   const em=document.getElementById('em').value.trim();
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){msg.textContent='Bitte eine gültige E-Mail-Adresse eingeben.';return}
   if(!document.getElementById('ok').checked){msg.textContent='Bitte die Einwilligung bestätigen.';return}
-  const btn=document.getElementById('nlbtn');btn.disabled=true;msg.textContent='Wird gesendet …';
-  fetch(form.action,{method:'POST',body:new FormData(form),mode:'no-cors'})
+  const btn=document.getElementById('nlbtn');btn.disabled=true;msg.textContent='Kurze Sicherheitsprüfung …';
+  loadTS();
+  waitToken(15000).then(tok=>{
+  if(!tok){btn.disabled=false;msg.textContent='Die Sicherheitsprüfung hat nicht geklappt. Bitte lade die Seite neu und versuch es noch einmal.';return}
+  msg.textContent='Wird gesendet …';
+  const fd=new FormData(form);fd.set('cf-turnstile-response',tok);fd.set('g-recaptcha-response',tok);
+  return fetch(form.action,{method:'POST',body:fd,mode:'no-cors'})
     .then(()=>{form.reset();msg.textContent='Fast geschafft! Bitte bestätige deine Anmeldung über den Link in der E-Mail, die wir dir gerade geschickt haben (ggf. im Spam-Ordner nachsehen).'})
     .catch(()=>{msg.textContent='Das hat leider nicht geklappt. Bitte versuch es noch einmal oder schreib an hello@blissfulbob.de.'})
-    .finally(()=>{btn.disabled=false});
+    .finally(()=>{btn.disabled=false;tsToken=null;if(window.turnstile&&tsId!==null)turnstile.reset(tsId)});
+  });
 });
 }
 </script>
