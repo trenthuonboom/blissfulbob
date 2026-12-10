@@ -52,6 +52,7 @@ nav .links a:hover{color:var(--pink)}
   <div class="links">
     <a href="#termine">Termine</a>
     <a class="opt" href="#band">Band</a>
+    <a class="opt" href="#videos">Videos</a>
     <a class="opt" href="#presse">Presse</a>
     <a href="#newsletter">Newsletter</a>
     <a href="#booking">Booking</a>
@@ -73,7 +74,7 @@ nav .links a:hover{color:var(--pink)}
 <header id="top" class="band"><div class="wrap hero">
   <div>
     <h1>Dylan,<br><span>reimagined.</span></h1>
-    <p class="lead">Dylan-Songs, nicht nachgespielt, sondern neu erzählt – mit Groove, treibendem Rhythmus, Rock-Energie und einer heftigen Portion Pop. Gespielt von einer Münchner Band aus (fast) lauter Dylan-Fans. Wer das Original kennt, erkennt die Songs sofort – und hört sie trotzdem zum ersten Mal.</p>
+    <p class="lead">Dylan-Songs, nicht nachgespielt, sondern neu erzählt – mit Groove, treibendem Rhythmus, Rock-Energie und einer großen Portion Pop. Gespielt von einer Münchner Band aus (fast) lauter Dylan-Fans – und den Special Guests <a href="https://www.philipbradatsch.de">Philip Bradatsch</a> und <a href="https://www.ineshonsel.de">Ines Honsel</a>. Wer das Original kennt, erkennt die Songs sofort – und hört sie trotzdem zum ersten Mal.</p>
     <div class="ctas">
       <a class="btn" href="#newsletter">Termine per Newsletter</a>
       <a class="btn alt" href="#booking">Für Veranstalter</a>
@@ -89,7 +90,6 @@ nav .links a:hover{color:var(--pink)}
 </style>
 <section class="live" aria-label="Live-Foto">
   <img src="images/live.jpg" alt="The Blissful Bob live auf der Bühne: Gitarren, Keyboard und Schlagzeug" width="640" height="360" loading="lazy">
-  <p>Mehr Groove, als Bob je erlaubt hätte.</p>
 </section>
 
 <style>
@@ -132,49 +132,84 @@ td .tag{display:inline-block;font-size:13px;font-weight:700;color:var(--pink);ma
 .members figcaption{margin-top:10px;font-size:15px;color:var(--mute)}
 .members figcaption b{display:block;color:var(--ink);font-size:18px}
 .guests{margin-top:20px;max-width:46em}
-.gh{margin:44px 0 0;font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.gh{margin:64px 0 0}
+.members figcaption a{font-size:14px}
 .guestgrid{margin-top:14px}
 @media(max-width:860px){.members{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <section id="band" class="band"><div class="wrap">
   <h2>Die Band</h2>
   <div class="members" id="members"></div>
-  <h3 class="gh">Gäste</h3>
+  <h2 class="gh">Special Guests</h2>
   <div class="members guestgrid" id="guests"></div>
-  <p class="guests">Regelmäßig dabei: die Sängerin und Schauspielerin <b><a href="https://de.wikipedia.org/wiki/Ines_Honsel">Ines Honsel</a></b> und der Songwriter <b><a href="https://de.wikipedia.org/wiki/Philip_Bradatsch">Philip Bradatsch</a></b>. Bei den Christmas Partys stehen außerdem Friends &amp; Family mit auf der Bühne.</p>
+  <p class="guests">Regelmäßig dabei sind als Special Guests die Sängerin und Schauspielerin <b><a href="https://www.ineshonsel.de">Ines Honsel</a></b> und der Sänger, Songwriter und Gitarrist <b><a href="https://www.philipbradatsch.de">Philip Bradatsch</a></b>. Dazu kommen oft weitere Größen der Münchner Szene. Das Prinzip heißt: maximale Abwechslung. Da auch alle Bandmitglieder singen, gibt es bis zu sechs Leadstimmen.</p>
 </div></section>
 
 <style>
-.press{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,48px) clamp(24px,5vw,64px);margin-top:32px}
+#videos{background:var(--ink);color:var(--bg)}
+.vids{display:grid;grid-template-columns:1.4fr 1.4fr .8fr;gap:clamp(14px,2vw,28px);margin-top:32px;align-items:start}
+.vid{position:relative;aspect-ratio:16/9;background:#222;border:2px solid var(--bg);overflow:hidden}
+.vid.short{aspect-ratio:9/16}
+.vid .ph{cursor:pointer;color:var(--bg);position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;padding:18px;background:linear-gradient(160deg,#2a2a2a,#111)}
+.vid .ph::before{content:"";position:absolute;top:18px;left:18px;width:64px;height:64px;border-radius:50%;background:var(--pink)}
+.vid .ph::after{content:"";position:absolute;top:38px;left:44px;border-left:20px solid #fff;border-top:12px solid transparent;border-bottom:12px solid transparent}
+.vid b{font-family:"Archivo Black";font-weight:400;font-size:clamp(16px,1.6vw,20px);line-height:1.2}
+.vid .ph a{color:inherit}
+.vid small{font-size:12px;opacity:.75;line-height:1.4}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+@media(max-width:860px){.vids{grid-template-columns:1fr}.vid.short{max-width:320px}}
+</style>
+<section id="videos" class="band"><div class="wrap">
+  <h2>Videos</h2>
+  <div class="vids">
+    <div class="vid" data-id="gPGWnpUC8w8"><div class="ph" role="button" tabindex="0"><b>Make You Feel My Love</b><span>feat. Ines Honsel</span><small>Klick lädt das Video von YouTube. Dabei werden Daten an Google übertragen (<a href="datenschutz.html#youtube">Datenschutz</a>).</small></div></div>
+    <div class="vid" data-id="N8Rq4nS1r40"><div class="ph" role="button" tabindex="0"><b>I Shall Be Released</b><span>feat. Philip Bradatsch</span><small>Klick lädt das Video von YouTube. Dabei werden Daten an Google übertragen (<a href="datenschutz.html#youtube">Datenschutz</a>).</small></div></div>
+    <div class="vid short" data-id="4ACt97PY6fE"><div class="ph" role="button" tabindex="0"><b>Mississippi</b><span>feat. Philip Bradatsch</span><small>Klick lädt YouTube (<a href="datenschutz.html#youtube">Datenschutz</a>).</small></div></div>
+  </div>
+</div></section>
+
+<style>
+.press{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,48px) clamp(24px,5vw,64px);margin-top:32px}
 .press blockquote{margin:0;padding-left:20px;border-left:6px solid var(--pink)}
 .press blockquote p{font-family:"Archivo Black";font-size:clamp(20px,2.2vw,26px);line-height:1.25;margin:0 0 10px}
 .press cite{font-style:normal;color:var(--mute);font-size:14px}
-.outlets{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:baseline;margin-top:44px;padding-top:20px;border-top:2px solid var(--line)}
-.outlets span:first-child{font-size:13px;color:var(--mute);margin-right:4px}
-.outlets b{font-family:"Archivo Black";font-weight:400;font-size:clamp(16px,1.8vw,20px)}
 @media(max-width:760px){.press{grid-template-columns:1fr}}
 </style>
-<section id="presse" class="band"><div class="wrap">
+<section id="stimmen" class="band"><div class="wrap">
   <h2>Was andere sagen</h2>
   <div class="press">
     <blockquote>
-      <p>„So wie die Band ‚The Blissful Bob‘ die Songs präsentiert, hat es sie noch nicht gegeben.“</p>
-      <cite><a href="https://www.abendzeitung-muenchen.de/muenchen/stadtviertel/the-blissful-bob-auf-dylans-pfaden-art-529432">Abendzeitung München, 2015</a></cite>
-    </blockquote>
-    <blockquote>
       <p>„Dekonstruktion klang selten zuvor so wundervoll.“</p>
-      <cite><a href="https://www.mucbook.de/event/the-blissful-bob-heppel-ettlich/">MUCBOOK, 2017</a></cite>
+      <cite><a href="https://www.mucbook.de/event/the-blissful-bob-heppel-ettlich/">MUCBOOK</a></cite>
     </blockquote>
     <blockquote>
       <p>„Die Münchner machen aus jedem Lied etwas Neues.“</p>
-      <cite><a href="https://www.tollwood.de/veranstaltungen/2017/the-blissful-bob/">Tollwood Winterfestival, 2017</a></cite>
+      <cite><a href="https://www.tollwood.de/veranstaltungen/2017/the-blissful-bob/">Tollwood Winterfestival</a></cite>
     </blockquote>
     <blockquote>
       <p>„Die Münchener Kultband The Blissful Bob …“</p>
-      <cite><a href="https://radio-oberland.de/veranstaltungen/0708-musikfilmtage-oberaudorf">Radio Oberland, Musikfilmtage Oberaudorf</a></cite>
+      <cite><a href="https://radio-oberland.de/veranstaltungen/0708-musikfilmtage-oberaudorf">Radio Oberland</a></cite>
     </blockquote>
   </div>
-  <div class="outlets"><span>Erwähnt u.&nbsp;a. bei</span><b>Abendzeitung</b><b>MUCBOOK</b><b>Tollwood</b><b>Radio Oberland</b><b>in-München</b><b>Rausgegangen</b></div>
+</div></section>
+
+<style>
+.dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,28px);margin-top:32px}
+.dl a.tile{display:block;border:2px solid var(--line);padding:20px;text-decoration:none;color:var(--ink)}
+.dl a.tile:hover{box-shadow:6px 6px 0 var(--pink)}
+.dl b{display:block;font-family:"Archivo Black";font-weight:400;font-size:20px;margin-bottom:6px}
+.dl span{color:var(--mute);font-size:15px}
+.dl .soon{border:2px dashed var(--line);padding:20px;color:var(--mute)}
+@media(max-width:760px){.dl{grid-template-columns:1fr}}
+</style>
+<section id="presse" class="band"><div class="wrap">
+  <h2>Presse</h2>
+  <p style="max-width:40em;margin-top:16px">Material für Veranstalter und Redaktionen zum Herunterladen. Frei verwendbar für Ankündigungen und Berichte über The Blissful Bob.</p>
+  <div class="dl">
+    <div class="soon"><b>Pressetext (PDF)</b><span>Folgt in Kürze.</span></div>
+    <a class="tile" href="images/logo.jpg" download><b>Logo</b><span>JPG</span></a>
+    <div class="soon"><b>Pressefotos</b><span>Band- und Live-Fotos folgen. Bis dahin gern per Mail an <a href="mailto:hello@blissfulbob.de">hello@blissfulbob.de</a>.</span></div>
+  </div>
 </div></section>
 
 <style>
@@ -220,7 +255,8 @@ form button{min-height:50px;border:0;background:var(--pink);color:#fff;font:700 
     <p style="max-width:36em;margin-top:16px">Wir freuen uns über Anfragen von Clubs, Bühnen und Festivals in München und Umgebung – als Quartett oder größer, mit Gästen.</p>
     <ul>
       <li>Abendfüllendes Programm mit bekannten und weniger bekannten Dylan-Songs</li>
-      <li>Pressekit mit Fotos und Text auf Anfrage</li>
+      <li>Gespielt u.&nbsp;a. beim Tollwood Winterfestival, bei den Hofer Filmtagen, den Musikfilmtagen Oberaudorf, im City Kino und im Freien Musikzentrum München – und seit 14 Jahren bei der ausverkauften Christmas Party im Heppel &amp; Ettlich</li>
+      <li>Fotos und Pressetext: <a href="#presse">Presse</a></li>
     </ul>
   </div>
   <div class="card">
@@ -242,6 +278,7 @@ footer nav{position:static;border:0;background:none;display:flex;gap:18px;flex-w
 <script>
 {
 const past=[
+ ['03.12.2026','Heppel & Ettlich, Schwabing','Konzert',''],
  ['02.12.2026','Heppel & Ettlich, Schwabing','14. Christmas Party','ausverkauft'],
  ['03.10.2026','Heppel & Ettlich, Schwabing','Konzert als Quartett',''],
  ['18.04.2026','Freies Musikzentrum München','„The Freewheelin’ Four“ – mit Ines Honsel',''],
@@ -254,11 +291,19 @@ const past=[
  ['25.10.2016','Hofer Filmtage, Hof','Eröffnungsfeier der 50. Hofer Filmtage','']
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-document.getElementById('past').innerHTML=past.map(([d,o,a,t])=>`<tr><td class="d">${esc(d)}</td><td>${esc(o)}</td><td>${esc(a)}${t?`<span class="tag">${esc(t)}</span>`:''}</td></tr>`).join('');
+document.getElementById('past').innerHTML=past.slice(0,2).map(([d,o,a,t])=>`<tr><td class="d">${esc(d)}</td><td>${esc(o)}</td><td>${esc(a)}${t?`<span class="tag">${esc(t)}</span>`:''}</td></tr>`).join('');
 const band=[['walter','Walter Greifenstein','Gitarre, Harp, Gesang'],['dominik','Dominik Petzold','Gitarre, Klavier, Gesang'],['trent','Trent Huon','Bass, Gesang'],['guenther','Günther Basmann','Schlagzeug, Gesang']];
 document.getElementById('members').innerHTML=band.map(([f,n,r])=>`<figure><img src="images/${f}.jpg" alt="${esc(n)}" width="600" height="600" loading="lazy"><figcaption><b>${esc(n)}</b>${esc(r)}</figcaption></figure>`).join('');
-const guests=[['ines','Ines Honsel','Gesang'],['philip','Philip Bradatsch','Gitarre, Gesang']];
-document.getElementById('guests').innerHTML=guests.map(([f,n,r])=>`<figure><img src="images/${f}.jpg" alt="${esc(n)}" width="600" height="600" loading="lazy"><figcaption><b>${esc(n)}</b>${esc(r)}</figcaption></figure>`).join('');
+const guests=[['ines','Ines Honsel','Gesang','ineshonsel.de'],['philip','Philip Bradatsch','Gitarre, Gesang','philipbradatsch.de']];
+document.getElementById('guests').innerHTML=guests.map(([f,n,r,w])=>`<figure><img src="images/${f}.jpg" alt="${esc(n)}" width="600" height="600" loading="lazy"><figcaption><b>${esc(n)}</b>${esc(r)}<br><a href="https://www.${w}">${esc(w)}</a></figcaption></figure>`).join('');
+document.querySelectorAll('.vid').forEach(v=>{const ph=v.querySelector('.ph');const go=e=>{
+  if(e.target.closest('a'))return;
+  if(e.type==='keydown'){if(e.key!=='Enter'&&e.key!==' ')return;e.preventDefault()}
+  const f=document.createElement('iframe');
+  f.src='https://www.youtube-nocookie.com/embed/'+v.dataset.id+'?autoplay=1&rel=0';
+  f.title=v.querySelector('b').textContent;f.allow='autoplay; encrypted-media; picture-in-picture';f.allowFullscreen=true;
+  v.replaceChildren(f);
+};ph.addEventListener('click',go);ph.addEventListener('keydown',go)});
 const form=document.getElementById('nlform'),msg=document.getElementById('msg');
 form.addEventListener('submit',e=>{
   e.preventDefault();
