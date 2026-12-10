@@ -292,7 +292,7 @@ const past=[
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 document.getElementById('past').innerHTML=past.slice(0,2).map(([d,o,a,t])=>`<tr><td class="d">${esc(d)}</td><td>${esc(o)}</td><td>${esc(a)}${t?`<span class="tag">${esc(t)}</span>`:''}</td></tr>`).join('');
-const band=[['walter','Walter Greifenstein','Gitarre, Mundharmonika, Gesang'],['dominik','Dominik Petzold','Gitarre, Klavier, Gesang'],['trent','Trent Huon','Bass, Gesang'],['guenther','Günther Basmann','Schlagzeug, Gesang']];
+const band=[['walter','Walter Greifenstein','Gitarre, Mundharmonika, Gesang'],['dominik','Dominik Petzold','Gitarre, Klavier, Gesang'],['trent-2026','Trent Huon','Bass, Gesang'],['guenther','Günther Basmann','Schlagzeug, Gesang']];
 document.getElementById('members').innerHTML=band.map(([f,n,r])=>`<figure><img src="images/${f}.jpg" alt="${esc(n)}" width="600" height="600" loading="lazy"><figcaption><b>${esc(n)}</b>${esc(r)}</figcaption></figure>`).join('');
 const guests=[['ines','Ines Honsel','Gesang','ineshonsel.de'],['philip','Philip Bradatsch','Gitarre, Gesang','philipbradatsch.de']];
 document.getElementById('guests').innerHTML=guests.map(([f,n,r,w])=>`<figure><img src="images/${f}.jpg" alt="${esc(n)}" width="600" height="600" loading="lazy"><figcaption><b>${esc(n)}</b>${esc(r)}<br><a href="https://www.${w}">${esc(w)}</a></figcaption></figure>`).join('');
