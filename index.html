@@ -157,13 +157,13 @@ td .tag{display:inline-block;font-size:13px;font-weight:700;color:var(--pink);ma
 .vid a.ph{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;padding:18px;text-decoration:none;background:linear-gradient(160deg,#2a2a2a,#111)}
 .vid small{font-size:12px;opacity:.75;line-height:1.4}
 .vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-@media(max-width:860px){.vids{grid-template-columns:1fr}.vid.short{max-width:320px}}
+@media(max-width:860px){.vids{grid-template-columns:1fr 1fr}.vid.feature,.vid.wide{grid-column:1/-1}.vid.short .ph{padding:12px;gap:4px}.vid.short .ph::before{top:12px;left:12px;width:48px;height:48px}.vid.short .ph::after{top:24px;left:32px;border-left-width:16px;border-top-width:10px;border-bottom-width:10px}.vid.short b{font-size:15px}.vid.short span{font-size:13px}.vid.short small{font-size:11px}}
 </style>
 <section id="videos" class="band"><div class="wrap">
   <h2>Videos</h2>
   <div class="vids">
     <div class="vid feature" data-id="3Pt59nFCJXg"><div class="ph" role="button" tabindex="0"><b>The Blissful Bob live</b><small>Klick lädt das Video von YouTube (<a href="datenschutz.html#youtube">Datenschutz</a>).</small></div></div>
-    <div class="vid" data-id="N8Rq4nS1r40"><div class="ph" role="button" tabindex="0"><b>I Shall Be Released</b><span>feat. Philip Bradatsch</span><small>Klick lädt das Video von YouTube (<a href="datenschutz.html#youtube">Datenschutz</a>).</small></div></div>
+    <div class="vid wide" data-id="N8Rq4nS1r40"><div class="ph" role="button" tabindex="0"><b>I Shall Be Released</b><span>feat. Philip Bradatsch</span><small>Klick lädt das Video von YouTube (<a href="datenschutz.html#youtube">Datenschutz</a>).</small></div></div>
     <div class="vid short" data-id="ALBPV5ekEyo"><div class="ph" role="button" tabindex="0"><b>Make You Feel My Love</b><span>feat. Ines Honsel</span><small>Klick lädt das Video von YouTube (<a href="datenschutz.html#youtube">Datenschutz</a>).</small></div></div>
     <div class="vid short" data-id="4ACt97PY6fE"><div class="ph" role="button" tabindex="0"><b>Mississippi</b><span>feat. Philip Bradatsch</span><small>Klick lädt das Video von YouTube (<a href="datenschutz.html#youtube">Datenschutz</a>).</small></div></div>
   </div>
@@ -293,7 +293,7 @@ const past=[
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 document.getElementById('past').innerHTML=past.slice(0,2).map(([d,o,a,t])=>`<tr><td class="d">${esc(d)}</td><td>${esc(o)}</td><td>${esc(a)}${t?`<span class="tag">${esc(t)}</span>`:''}</td></tr>`).join('');
-const band=[['walter','Walter Greifenstein','Gitarre, Mundharmonika, Gesang'],['dominik','Dominik Petzold','Gitarre, Klavier, Gesang'],['trent-2026','Trent Huon','Bass, Gesang'],['guenther','Günther Basmann','Schlagzeug, Gesang']];
+const band=[['walter','Walter Greifenstein','Gitarre, Mundharmonika, Gesang'],['dominik-2026','Dominik Petzold','Gitarre, Klavier, Gesang'],['trent-2026','Trent Huon','Bass, Gesang'],['guenther','Günther Basmann','Schlagzeug, Gesang']];
 document.getElementById('members').innerHTML=band.map(([f,n,r])=>`<figure><img src="images/${f}.jpg" alt="${esc(n)}" width="600" height="600" loading="lazy"><figcaption><b>${esc(n)}</b>${esc(r)}</figcaption></figure>`).join('');
 const guests=[['ines','Ines Honsel','Gesang','ineshonsel.de'],['philip','Philip Bradatsch','Gitarre, Gesang','philipbradatsch.de']];
 document.getElementById('guests').innerHTML=guests.map(([f,n,r,w])=>`<figure><img src="images/${f}.jpg" alt="${esc(n)}" width="600" height="600" loading="lazy"><figcaption><b>${esc(n)}</b>${esc(r)}<br><a href="https://www.${w}">${esc(w)}</a></figcaption></figure>`).join('');
