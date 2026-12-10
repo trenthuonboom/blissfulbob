@@ -308,12 +308,13 @@ document.querySelectorAll('.vid:not(.ext)').forEach(v=>{const ph=v.querySelector
 };ph.addEventListener('click',go);ph.addEventListener('keydown',go)});
 const form=document.getElementById('nlform'),msg=document.getElementById('msg');
 /* Cloudflare Turnstile: loaded only once someone interacts with the form */
-let tsToken=null,tsLoaded=false,tsId=null;
+let tsToken=null,tsLoaded=false,tsId=null,tsErr='';
 function loadTS(){
   if(tsLoaded)return;tsLoaded=true;
   window.tsReady=()=>{tsId=turnstile.render('#ts',{sitekey:'0x4AAAAAAGpgboMvAA2tc9IO',language:'de',appearance:'interaction-only',
-    callback:t=>{tsToken=t},'expired-callback':()=>{tsToken=null},'error-callback':()=>{tsToken=null}})};
-  const sc=document.createElement('script');sc.src='https://challenges.cloudflare.com/turnstile/v0/api.js?onload=tsReady&render=explicit';sc.async=true;document.head.appendChild(sc);
+    callback:t=>{tsToken=t;tsErr=''},'expired-callback':()=>{tsToken=null},'error-callback':c=>{tsToken=null;tsErr=String(c||'unbekannt');console.warn('Turnstile error',c);return true}})};
+  window.tsLoadFail=()=>{tsErr='script'};
+  const sc=document.createElement('script');sc.src='https://challenges.cloudflare.com/turnstile/v0/api.js?onload=tsReady&render=explicit';sc.async=true;sc.onerror=()=>window.tsLoadFail();document.head.appendChild(sc);
 }
 form.addEventListener('focusin',loadTS);
 const waitToken=ms=>new Promise(res=>{const t0=Date.now();(function chk(){if(tsToken||Date.now()-t0>ms)res(tsToken);else setTimeout(chk,200)})()});
@@ -325,7 +326,7 @@ form.addEventListener('submit',e=>{
   const btn=document.getElementById('nlbtn');btn.disabled=true;msg.textContent='Kurze Sicherheitsprüfung …';
   loadTS();
   waitToken(15000).then(tok=>{
-  if(!tok){btn.disabled=false;msg.textContent='Die Sicherheitsprüfung hat nicht geklappt. Bitte lade die Seite neu und versuch es noch einmal.';return}
+  if(!tok){btn.disabled=false;msg.textContent='Die Sicherheitsprüfung hat nicht geklappt. Bitte lade die Seite neu und versuch es noch einmal.'+(tsErr?' (Code: '+tsErr+')':(window.turnstile?' (Code: timeout)':' (Code: noload)'));return}
   msg.textContent='Wird gesendet …';
   const fd=new FormData(form);fd.set('cf-turnstile-response',tok);fd.set('g-recaptcha-response',tok);
   return fetch(form.action,{method:'POST',body:fd,mode:'no-cors'})
