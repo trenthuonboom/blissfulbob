@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Blissful Bob</title>
-<meta name="description" content="The Blissful Bob – Münchner Band, die Bob Dylans Songs neu interpretiert. Termine, Band, Newsletter und Booking.">
+<meta name="description" content="The Blissful Bob – Münchner Band, die Bob Dylans Songs neu interpretiert. Termine, Videos, Band, Presse und Booking.">
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
 /* VOICE: a band's gig handbill – loud, warm, a bit scruffy, never corporate.
@@ -42,7 +42,7 @@ nav .name b{color:var(--pink);font-weight:400}
 nav .links{display:flex;gap:4px 18px;margin-left:auto;flex-wrap:wrap;justify-content:flex-end}
 nav .links a{text-decoration:none;font-weight:500;font-size:15px;padding:8px 0}
 nav .links a:hover{color:var(--pink)}
-@media(max-width:760px){nav .links .opt{display:none}}
+@media(max-width:760px){nav .wrap{flex-wrap:wrap;gap:4px 20px;padding-bottom:4px}nav .links{width:100%;margin-left:0;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;gap:18px;scrollbar-width:none}nav .links::-webkit-scrollbar{display:none}nav .links a{white-space:nowrap}}
 </style>
 <nav aria-label="Hauptnavigation"><div class="wrap">
   <a class="name" href="#top">The <b>Blissful</b> Bob</a>
@@ -162,9 +162,9 @@ td .tag{display:inline-block;font-size:13px;font-weight:700;color:var(--pink);ma
 <section id="videos" class="band"><div class="wrap">
   <h2>Videos</h2>
   <div class="vids">
-    <div class="vid feature" data-id="3Pt59nFCJXg"><div class="ph" role="button" tabindex="0"><b>The Blissful Bob live</b><small>Klick lädt das Video von YouTube. Dabei werden Daten an Google übertragen (<a href="datenschutz.html#youtube">Datenschutz</a>).</small></div></div>
-    <div class="vid" data-id="N8Rq4nS1r40"><div class="ph" role="button" tabindex="0"><b>I Shall Be Released</b><span>feat. Philip Bradatsch</span><small>Klick lädt das Video von YouTube. Dabei werden Daten an Google übertragen (<a href="datenschutz.html#youtube">Datenschutz</a>).</small></div></div>
-    <div class="vid short" data-id="4ACt97PY6fE"><div class="ph" role="button" tabindex="0"><b>Mississippi</b><span>feat. Philip Bradatsch</span><small>Klick lädt YouTube (<a href="datenschutz.html#youtube">Datenschutz</a>).</small></div></div>
+    <div class="vid feature" data-id="3Pt59nFCJXg"><div class="ph" role="button" tabindex="0"><b>The Blissful Bob live</b><small>Klick lädt das Video von YouTube (<a href="datenschutz.html#youtube">Datenschutz</a>).</small></div></div>
+    <div class="vid" data-id="N8Rq4nS1r40"><div class="ph" role="button" tabindex="0"><b>I Shall Be Released</b><span>feat. Philip Bradatsch</span><small>Klick lädt das Video von YouTube (<a href="datenschutz.html#youtube">Datenschutz</a>).</small></div></div>
+    <div class="vid short" data-id="4ACt97PY6fE"><div class="ph" role="button" tabindex="0"><b>Mississippi</b><span>feat. Philip Bradatsch</span><small>Klick lädt das Video von YouTube (<a href="datenschutz.html#youtube">Datenschutz</a>).</small></div></div>
   </div>
 </div></section>
 
@@ -255,7 +255,7 @@ form button{min-height:50px;border:0;background:var(--pink);color:#fff;font:700 
     <p style="max-width:36em;margin-top:16px">Wir freuen uns über Anfragen von Clubs, Bühnen und Festivals in München und Umgebung – als Quartett oder größer, mit Gästen.</p>
     <ul>
       <li>Abendfüllendes Programm mit bekannten und weniger bekannten Dylan-Songs</li>
-      <li>Gespielt u.&nbsp;a. beim Tollwood Winterfestival, bei den Hofer Filmtagen, den Musikfilmtagen Oberaudorf, im City Kino und im Freien Musikzentrum München – und seit 14 Jahren bei der ausverkauften Christmas Party im Heppel &amp; Ettlich</li>
+      <li>Gespielt u.&nbsp;a. beim Tollwood Winterfestival, bei den Hofer Filmtagen, den Musikfilmtagen Oberaudorf, im City Kino und im Freien Musikzentrum München – und seit 14 Jahren bei der Christmas Party im Heppel &amp; Ettlich, zuletzt ausverkauft</li>
       <li>Fotos und Pressetext: <a href="#presse">Presse</a></li>
     </ul>
   </div>
@@ -292,7 +292,7 @@ const past=[
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 document.getElementById('past').innerHTML=past.slice(0,2).map(([d,o,a,t])=>`<tr><td class="d">${esc(d)}</td><td>${esc(o)}</td><td>${esc(a)}${t?`<span class="tag">${esc(t)}</span>`:''}</td></tr>`).join('');
-const band=[['walter','Walter Greifenstein','Gitarre, Harp, Gesang'],['dominik','Dominik Petzold','Gitarre, Klavier, Gesang'],['trent','Trent Huon','Bass, Gesang'],['guenther','Günther Basmann','Schlagzeug, Gesang']];
+const band=[['walter','Walter Greifenstein','Gitarre, Mundharmonika, Gesang'],['dominik','Dominik Petzold','Gitarre, Klavier, Gesang'],['trent','Trent Huon','Bass, Gesang'],['guenther','Günther Basmann','Schlagzeug, Gesang']];
 document.getElementById('members').innerHTML=band.map(([f,n,r])=>`<figure><img src="images/${f}.jpg" alt="${esc(n)}" width="600" height="600" loading="lazy"><figcaption><b>${esc(n)}</b>${esc(r)}</figcaption></figure>`).join('');
 const guests=[['ines','Ines Honsel','Gesang','ineshonsel.de'],['philip','Philip Bradatsch','Gitarre, Gesang','philipbradatsch.de']];
 document.getElementById('guests').innerHTML=guests.map(([f,n,r,w])=>`<figure><img src="images/${f}.jpg" alt="${esc(n)}" width="600" height="600" loading="lazy"><figcaption><b>${esc(n)}</b>${esc(r)}<br><a href="https://www.${w}">${esc(w)}</a></figcaption></figure>`).join('');
