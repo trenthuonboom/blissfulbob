@@ -155,6 +155,7 @@ td .tag{display:inline-block;font-size:13px;font-weight:700;color:var(--pink);ma
 .vid .ph::after{content:"";position:absolute;top:38px;left:44px;border-left:20px solid #fff;border-top:12px solid transparent;border-bottom:12px solid transparent}
 .vid b{font-family:"Archivo Black";font-weight:400;font-size:clamp(16px,1.6vw,20px);line-height:1.2}
 .vid .ph a{color:inherit}
+.vid a.ph{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;padding:18px;text-decoration:none;background:linear-gradient(160deg,#2a2a2a,#111)}
 .vid small{font-size:12px;opacity:.75;line-height:1.4}
 .vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 @media(max-width:860px){.vids{grid-template-columns:1fr}.vid.short{max-width:320px}}
@@ -162,7 +163,7 @@ td .tag{display:inline-block;font-size:13px;font-weight:700;color:var(--pink);ma
 <section id="videos" class="band"><div class="wrap">
   <h2>Videos</h2>
   <div class="vids">
-    <div class="vid" data-id="gPGWnpUC8w8"><div class="ph" role="button" tabindex="0"><b>Make You Feel My Love</b><span>feat. Ines Honsel</span><small>Klick lädt das Video von YouTube. Dabei werden Daten an Google übertragen (<a href="datenschutz.html#youtube">Datenschutz</a>).</small></div></div>
+    <div class="vid ext"><a class="ph" href="https://www.youtube.com/watch?v=gPGWnpUC8w8" target="_blank" rel="noopener"><b>Make You Feel My Love</b><span>feat. Ines Honsel</span><small>Auf YouTube ansehen ↗</small></a></div>
     <div class="vid" data-id="N8Rq4nS1r40"><div class="ph" role="button" tabindex="0"><b>I Shall Be Released</b><span>feat. Philip Bradatsch</span><small>Klick lädt das Video von YouTube. Dabei werden Daten an Google übertragen (<a href="datenschutz.html#youtube">Datenschutz</a>).</small></div></div>
     <div class="vid short" data-id="4ACt97PY6fE"><div class="ph" role="button" tabindex="0"><b>Mississippi</b><span>feat. Philip Bradatsch</span><small>Klick lädt YouTube (<a href="datenschutz.html#youtube">Datenschutz</a>).</small></div></div>
   </div>
@@ -296,7 +297,7 @@ const band=[['walter','Walter Greifenstein','Gitarre, Harp, Gesang'],['dominik',
 document.getElementById('members').innerHTML=band.map(([f,n,r])=>`<figure><img src="images/${f}.jpg" alt="${esc(n)}" width="600" height="600" loading="lazy"><figcaption><b>${esc(n)}</b>${esc(r)}</figcaption></figure>`).join('');
 const guests=[['ines','Ines Honsel','Gesang','ineshonsel.de'],['philip','Philip Bradatsch','Gitarre, Gesang','philipbradatsch.de']];
 document.getElementById('guests').innerHTML=guests.map(([f,n,r,w])=>`<figure><img src="images/${f}.jpg" alt="${esc(n)}" width="600" height="600" loading="lazy"><figcaption><b>${esc(n)}</b>${esc(r)}<br><a href="https://www.${w}">${esc(w)}</a></figcaption></figure>`).join('');
-document.querySelectorAll('.vid').forEach(v=>{const ph=v.querySelector('.ph');const go=e=>{
+document.querySelectorAll('.vid:not(.ext)').forEach(v=>{const ph=v.querySelector('.ph');const go=e=>{
   if(e.target.closest('a'))return;
   if(e.type==='keydown'){if(e.key!=='Enter'&&e.key!==' ')return;e.preventDefault()}
   const f=document.createElement('iframe');
