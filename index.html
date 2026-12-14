@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Blissful Bob</title>
-<meta name="description" content="The Blissful Bob – Münchner Band, die Bob Dylans Songs neu interpretiert. Termine, Videos, Band, Presse und Booking.">
+<meta name="description" content="The Blissful Bob – Münchner Band, die Bob Dylans Songs neu interpretiert. Termine, Videos, Spotify, Band, Presse und Booking.">
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
 /* VOICE: a band's gig handbill – loud, warm, a bit scruffy, never corporate.
@@ -49,7 +49,7 @@ nav .links a:hover{color:var(--pink)}
   <div class="links">
     <a href="#termine">Termine</a>
     <a class="opt" href="#band">Band</a>
-    <a class="opt" href="#videos">Videos</a>
+    <a class="opt" href="#performance">Performance</a>
     <a class="opt" href="#presse">Presse</a>
     <a href="#newsletter">Newsletter</a>
     <a href="#booking">Booking</a>
@@ -147,7 +147,10 @@ td .tag{display:inline-block;font-size:13px;font-weight:700;color:var(--pink);ma
 </div></section>
 
 <style>
-#videos{background:var(--ink);color:var(--bg)}
+#performance{background:var(--ink);color:var(--bg)}
+.spot{margin:16px 0 0}.spot a{display:inline-flex;align-items:center;gap:12px;min-height:48px;padding:0 20px;border:2px solid var(--bg);color:var(--bg);text-decoration:none}
+.spot a:hover{box-shadow:6px 6px 0 var(--pink)}.spot b{font-weight:700}
+.sp{width:22px;height:22px;border-radius:50%;background:#1ed760;flex:none}
 .vids{display:grid;grid-template-columns:2fr 1fr 1fr;gap:clamp(14px,2vw,28px);margin-top:32px;align-items:start}
 .vids.one{grid-template-columns:2fr 1fr}
 .vid{position:relative;aspect-ratio:16/9;background:#222;border:2px solid var(--bg);overflow:hidden}
@@ -164,8 +167,9 @@ td .tag{display:inline-block;font-size:13px;font-weight:700;color:var(--pink);ma
 .vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 @media(max-width:860px){.vids{grid-template-columns:1fr 1fr}.vid.feature,.vid.wide{grid-column:1/-1}.vid.short .ph{padding:12px;gap:4px}.vid.short .ph::before{top:12px;left:12px;width:48px;height:48px}.vid.short .ph::after{top:24px;left:32px;border-left-width:16px;border-top-width:10px;border-bottom-width:10px}.vid.short b{font-size:15px}.vid.short span{font-size:13px}.vid.short small{font-size:11px}.vids.one .vid.short{grid-column:1/-1;width:60%;justify-self:center}}
 </style>
-<section id="videos" class="band"><div class="wrap">
-  <h2>Videos</h2>
+<section id="performance" class="band"><div class="wrap">
+  <h2>Performance</h2>
+  <p class="spot"><a href="https://open.spotify.com/track/4meetgspwUMfnBdhLq3HlT" rel="noopener"><span class="sp" aria-hidden="true"></span><span>Auf Spotify hören: <b>Visions Of Johanna</b></span></a></p>
   <div class="vids one">
     <div class="vid feature" data-id="3Pt59nFCJXg"><div class="ph" role="button" tabindex="0"><b>The Blissful Bob live</b><small>Klick lädt das Video von YouTube (<a href="datenschutz.html#youtube">Datenschutz</a>).</small></div></div>
     <div class="vid wide" data-id="N8Rq4nS1r40"><div class="ph" role="button" tabindex="0"><b>I Shall Be Released</b><span>feat. Philip Bradatsch</span><small>Klick lädt das Video von YouTube (<a href="datenschutz.html#youtube">Datenschutz</a>).</small></div></div>
