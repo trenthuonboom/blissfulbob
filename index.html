@@ -203,16 +203,27 @@ td .tag{display:inline-block;font-size:13px;font-weight:700;color:var(--pink);ma
 .dl b{display:block;font-family:"Archivo Black";font-weight:400;font-size:20px;margin-bottom:6px}
 .dl span{color:var(--mute);font-size:15px}
 .dl .soon{border:2px dashed var(--line);padding:20px;color:var(--mute)}
-@media(max-width:760px){.dl{grid-template-columns:1fr}}
+.pics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,28px);margin-top:clamp(14px,2vw,28px);align-items:start}
+.pics a{display:block;text-decoration:none;color:var(--mute);font-size:14px}
+.pics img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border:2px solid var(--line);margin-bottom:8px}
+.pics a:hover img{box-shadow:6px 6px 0 var(--pink)}
+.credit-note{color:var(--mute);font-size:14px;margin-top:16px}
+@media(max-width:760px){.dl,.pics{grid-template-columns:1fr}}
 </style>
 <section id="presse" class="band"><div class="wrap">
   <h2>Presse</h2>
   <p style="max-width:40em;margin-top:16px">Material für Veranstalter und Redaktionen zum Herunterladen. Frei verwendbar für Ankündigungen und Berichte über The Blissful Bob.</p>
   <div class="dl">
-    <div class="soon"><b>Pressetext (PDF)</b><span>Folgt in Kürze.</span></div>
+    <a class="tile" href="presse/Presseinfo-The-Blissful-Bob.pdf" download><b>Pressetext</b><span>PDF, 1 Seite</span></a>
+    <a class="tile" href="presse/TheBlissfulBob-Pressefotos.zip" download><b>Pressefotos</b><span>Alle 3 Fotos als ZIP (1,7 MB)</span></a>
     <a class="tile" href="images/logo.jpg" download><b>Logo</b><span>JPG</span></a>
-    <div class="soon"><b>Pressefotos</b><span>Band- und Live-Fotos folgen. Bis dahin gern per Mail an <a href="mailto:hello@blissfulbob.de">hello@blissfulbob.de</a>.</span></div>
   </div>
+  <div class="pics">
+    <a href="presse/TheBlissfulBob-Band-Foto-Harald-Rumpf.jpg" download><img src="presse/thumb-TheBlissfulBob-Band-Foto-Harald-Rumpf.jpg" alt="The Blissful Bob mit Ines Honsel und Philip Bradatsch, Gruppenfoto im Kinosaal" loading="lazy" width="700" height="567"><span>Bandfoto · JPG, 1620 px</span></a>
+    <a href="presse/TheBlissfulBob-live-1-Foto-Harald-Rumpf.jpg" download><img src="presse/thumb-TheBlissfulBob-live-1-Foto-Harald-Rumpf.jpg" alt="The Blissful Bob live mit Ines Honsel und Philip Bradatsch" loading="lazy" width="700" height="392"><span>Live mit Ines &amp; Philip · JPG, 2000 px</span></a>
+    <a href="presse/TheBlissfulBob-live-2-Foto-Harald-Rumpf.jpg" download><img src="presse/thumb-TheBlissfulBob-live-2-Foto-Harald-Rumpf.jpg" alt="The Blissful Bob live mit Philip Bradatsch" loading="lazy" width="700" height="369"><span>Live mit Philip · JPG, 2000 px</span></a>
+  </div>
+  <p class="credit-note">Alle Fotos: © Harald Rumpf. Bitte bei Veröffentlichung den Fotografen nennen.</p>
 </div></section>
 
 <style>
