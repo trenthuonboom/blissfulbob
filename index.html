@@ -137,11 +137,13 @@ td .tag{display:inline-block;font-size:13px;font-weight:700;color:var(--pink);ma
 @media(max-width:860px){.members{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <section id="band" class="band"><div class="wrap">
-  <h2>Die Band</h2>
+  <h2>The Blissful Band</h2>
   <div class="members" id="members"></div>
   <h2 class="gh">Special Guests</h2>
   <div class="members guestgrid" id="guests"></div>
-  <p class="guests">Regelmäßig dabei sind als Special Guests die Sängerin und Schauspielerin <b><a href="https://www.ineshonsel.de">Ines Honsel</a></b> und der Sänger, Songwriter und Gitarrist <b><a href="https://www.philipbradatsch.de">Philip Bradatsch</a></b>. Dazu kommen oft weitere Größen der Münchner Szene. Das Prinzip heißt: maximale Abwechslung. Da auch alle Bandmitglieder singen, gibt es bis zu sechs Leadstimmen.</p>
+  <p class="guests">Regelmäßig dabei sind als Special Guests die Sängerin und Schauspielerin <b><a href="https://www.ineshonsel.de">Ines Honsel</a></b> und der renommierte Singer-Songwriter, Gitarrist und Sänger <b><a href="https://www.philipbradatsch.de">Philip Bradatsch</a></b>. Dazu kommen oft weitere Größen der Münchner Szene. Das Prinzip heißt: maximale Abwechslung. Da auch alle Bandmitglieder singen, gibt es bis zu sechs Leadstimmen.</p>
+  <h2 class="gh">Das Programm</h2>
+  <p class="guests">Auf dem Programm stehen Standards wie „The Times They Are A-Changin’“, „Don’t Think Twice, It’s All Right“ oder „I’ll Be Your Baby Tonight“ – vor allem aber viele unbekanntere Songs aus dem gigantischen Werk des Bob Dylan, zum Beispiel „Gates Of Eden“, „Ring Them Bells“, „Man In The Long Black Coat“ oder „Mississippi“. Dazu kommen einige Eigenkompositionen im Geist und in der Tradition von, klar, Bob Dylan.</p>
 </div></section>
 
 <style>
@@ -269,7 +271,7 @@ form button{min-height:50px;border:0;background:var(--pink);color:#fff;font:700 
     <h2>Für Veranstalter</h2>
     <p style="max-width:36em;margin-top:16px">Wir freuen uns über Anfragen von Clubs, Bühnen und Festivals in München und Umgebung – als Quartett oder größer, mit Gästen.</p>
     <ul>
-      <li>Abendfüllendes Programm mit bekannten und weniger bekannten Dylan-Songs</li>
+      <li>Abendfüllendes Programm: Klassiker wie „The Times They Are A-Changin’“, Raritäten wie „Gates Of Eden“ oder „Man In The Long Black Coat“ und eigene Songs im Geist von Dylan</li>
       <li>Gespielt u.&nbsp;a. beim Tollwood Winterfestival, bei den Hofer Filmtagen, den Musikfilmtagen Oberaudorf, im City Kino und im Freien Musikzentrum München – und bei der Christmas Party im Heppel &amp; Ettlich, zuletzt ausverkauft</li>
       <li>Fotos und Pressetext: <a href="#presse">Presse</a></li>
     </ul>
@@ -307,7 +309,7 @@ const past=[
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 document.getElementById('past').innerHTML=past.slice(0,2).map(([d,o,a,t])=>`<tr><td class="d">${esc(d)}</td><td>${esc(o)}</td><td>${esc(a)}${t?`<span class="tag">${esc(t)}</span>`:''}</td></tr>`).join('');
-const band=[['walter','Walter Greifenstein','Gitarre, Mundharmonika, Gesang'],['dominik-2026','Dominik Petzold','Gitarre, Klavier, Gesang'],['trent-2026','Trent Huon','Bass, Gesang'],['guenther','Günther Basmann','Schlagzeug, Gesang']];
+const band=[['walter','Walter Greifenstein','Gitarre, Harp, Gesang'],['dominik-2026','Dominik Petzold','Gitarre, Klavier, Gesang'],['trent-2026','Trent Huon','Bass, Gesang'],['guenther','Günther Basmann','Schlagzeug, Gesang']];
 document.getElementById('members').innerHTML=band.map(([f,n,r])=>`<figure><img src="images/${f}.jpg" alt="${esc(n)}" width="600" height="600" loading="lazy"><figcaption><b>${esc(n)}</b>${esc(r)}</figcaption></figure>`).join('');
 const guests=[['ines','Ines Honsel','Gesang','ineshonsel.de'],['philip','Philip Bradatsch','Gitarre, Gesang','philipbradatsch.de']];
 document.getElementById('guests').innerHTML=guests.map(([f,n,r,w])=>`<figure><img src="images/${f}.jpg" alt="${esc(n)}" width="600" height="600" loading="lazy"><figcaption><b>${esc(n)}</b>${esc(r)}<br><a href="https://www.${w}">${esc(w)}</a></figcaption></figure>`).join('');
